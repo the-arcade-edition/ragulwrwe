@@ -1,239 +1,87 @@
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
 
-<!-- saved from url=(0037)https://1v1lolreloaded.com/index.html -->
-<html><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-  <script>!function(){var n=function(){};console.log=n;console.info=n;console.debug=n;console.warn=n;console.trace=n;console.table=n;console.group=n;console.groupEnd=n;console.time=n;console.timeEnd=n;}();</script>
-    
-    
-    <title>1v1.LOL</title>
-    <link rel="canonical" href="https://1v1lolreloaded.com/index.html">
-    <link rel="icon" href="https://1v1lolreloaded.com/favicon.ico?v=7d5fa85b">
-    <!-- Google Analytics -->
-    <script async="" src="./1v1.LOL_files/js"></script>
-    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-WK65K45ZPE');</script>
-    <link rel="stylesheet" href="./1v1.LOL_files/style.css">
-    <style>
-      @font-face { font-family: 'Dimbo'; src: url('/fonts/dimbo.ttf') format('truetype'); font-weight: normal; font-style: normal; font-display: swap; }
-      html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #000; }
-      .webgl-content { position: relative; width: 100%; height: 100%; }
-      #gameContainer { width: 100% !important; height: 100% !important; margin: 0 !important; }
+<div class="manga-shelf-wrapper">
 
-      /* Unity WebGL loader — 1v1.LOL brand palette, matches beta. */
-      #progress-wrap {
-        position: absolute; inset: 0; z-index: 10;
-        display: flex; flex-direction: column; align-items: center; justify-content: center;
-        gap: 22px;
-        background:
-          radial-gradient(ellipse at 50% 40%, #1a2e63 0%, #0f1f4f 55%, #070d24 100%);
-        color: #fff;
-      }
-      #progress-wrap::before {
-        content: ''; position: absolute; inset: 0; pointer-events: none;
-        background:
-          linear-gradient(rgba(90,169,255,0.05) 1px, transparent 1px) 0 0 / 100% 40px,
-          linear-gradient(90deg, rgba(90,169,255,0.05) 1px, transparent 1px) 0 0 / 40px 100%;
-      }
-      .loading-hero {
-        display: flex; flex-direction: column; align-items: center;
-        gap: 4px; line-height: 1; position: relative;
-      }
-      .loading-logo {
-        font-family: 'Dimbo', 'Impact', 'Arial Black', sans-serif;
-        font-size: clamp(72px, 14vw, 140px);
-        letter-spacing: 4px; line-height: 1; color: #fff;
-        text-shadow: 0 0 14px rgba(90,169,255,0.55), 0 0 32px rgba(58,110,255,0.4);
-      }
-      .loading-logo .v {
-        color: #ef4444;
-        text-shadow: 0 0 14px rgba(239,68,68,0.7), 0 0 28px rgba(239,68,68,0.45);
-      }
-      .loading-reloaded {
-        font-family: 'Dimbo', 'Impact', 'Arial Black', sans-serif;
-        font-size: clamp(24px, 4.6vw, 44px);
-        letter-spacing: 10px; line-height: 1;
-        background: linear-gradient(135deg, #818cf8, #00d4ff, #b24dff, #818cf8);
-        background-size: 300% 300%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        animation: gradientShift 4s ease-in-out infinite;
-      }
-      @keyframes gradientShift {
-        0%, 100% { background-position: 0% 50%; }
-        50%      { background-position: 100% 50%; }
-      }
-      .loading-bar-container {
-        width: min(340px, 70vw); height: 4px; border-radius: 2px;
-        background: rgba(138,208,255,0.12);
-        border: 1px solid rgba(58,110,255,0.25);
-        overflow: hidden; position: relative;
-      }
-      .loading-bar-fill {
-        height: 100%; width: 0%;
-        background: linear-gradient(90deg, #3a6eff, #5aa9ff, #ff8c42, #ff6b35);
-        background-size: 200% 100%;
-        animation: barShimmer 2.2s linear infinite;
-        box-shadow: 0 0 12px rgba(255,140,66,0.55);
-        transition: width 0.25s ease-out;
-      }
-      @keyframes barShimmer {
-        from { background-position: 0% 0; }
-        to   { background-position: 200% 0; }
-      }
-      .loading-percent {
-        font-family: 'Courier New', monospace;
-        font-size: 12px; letter-spacing: 3px;
-        color: rgba(255,255,255,0.8); position: relative;
-      }
-    </style>
-
-	<!-- Real Firebase SDK (Auth + Firestore for capture) -->
-	<script src="./1v1.LOL_files/firebase-app.js"></script>
-	<script src="./1v1.LOL_files/firebase-auth.js"></script>
-	<script src="./1v1.LOL_files/firebase-firestore.js"></script>
-	<script src="./1v1.LOL_files/firebase-remote-config.js"></script>
-
-	<!-- Server mock loads after Firebase SDK -->
-	<script src="./1v1.LOL_files/server-mock.js"></script>
-
-	<script src="./1v1.LOL_files/UnityLoader.js"></script>
-    <script>
-      // Custom branded loader — replaces default UnityProgress splash. Matches landing page + beta.
-      var gameInstance = UnityLoader.instantiate("gameContainer", "build.json", {
-        onProgress: function(instance, p) {
-          var pct = Math.round(p * 100);
-          var bar = document.getElementById('loading-bar-fill');
-          var s = document.getElementById('progress-status');
-          if (bar) bar.style.width = pct + '%';
-          if (s) s.textContent = String(pct).padStart(3, '0') + '%';
-        },
-        Module: { onRuntimeInitialized: function() {
-          var el = document.getElementById('progress-wrap');
-          if (el) {
-            el.style.transition = 'opacity .35s ease';
-            el.style.opacity = '0';
-            setTimeout(function() { el.style.display = 'none'; }, 380);
-          }
-        }}
-      });
-    </script>
-  </head>
-  <body>
-    <div class="webgl-content">
-      <div id="gameContainer" style="width: 100%; height: 100%; margin: 0px; padding: 0px; border: 0px; position: relative; background: rgb(0, 0, 0);"><canvas id="#canvas" width="2940" height="1452" style="width: 100%; height: 100%; cursor: default;"></canvas></div>
-      <div id="progress-wrap" style="transition: opacity 0.35s; opacity: 0; display: none;">
-        <div class="loading-hero">
-          <div class="loading-logo">1<span class="v">v</span>1.LOL</div>
-          <div class="loading-reloaded">RELOADED</div>
-        </div>
-        <div class="loading-bar-container"><div id="loading-bar-fill" class="loading-bar-fill" style="width: 100%;"></div></div>
-        <div id="progress-status" class="loading-percent">100%</div>
-      </div>
+  <div class="shelf-row">
+    <div class="books-container">
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol0'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Jujutsu Kaisen, Vol. 0</h3><p class="author">Gege Akutami</p><div class="meta-row"><strong>Genre:</strong> Action</div><p class="summary">Yuta Okkotsu is a nervous high school student who is suffering from a serious problem—his childhood friend Rika has turned into a cursed spirit and won't leave him alone. Since Rika is no ordinary cursed spirit, his plight is noticed by Satoru Gojo, a teacher at Jujutsu High, a school where fledgling exorcists learn how to combat curses. Gojo convinces Yuta to enroll, but can he learn enough in time to confront the cursed spirit that haunts him?</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol1'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Jujutsu Kaisen, Vol. 1</h3><p class="author">Gege Akutami</p><div class="meta-row"><strong>Genre:</strong> Action</div><p class="summary">Although Yuji Itadori looks like your average teenager, his immense physical strength is something to behold! Every sports club wants him to join, but Itadori would rather hang out with the school outcasts in the Occult Research Club. One day, the club manages to get their hands on a sealed cursed object. Little do they know the terror they’ll unleash when they break the seal...</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol2'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Jujutsu Kaisen, Vol. 2</h3><p class="author">Gege Akutami</p><div class="meta-row"><strong>Genre:</strong> Action</div><p class="summary">When a cursed womb appears at a detention facility, Jujutsu High dispatches Itadori and the other first-years to handle the situation. However, the Curse they encounter is far stronger than they ever expected! Itadori and friends now have two options: run and maybe live, or fight and die. While they are distracted, powerful Curses with mysterious designs on Jujutsu High and Satoru Gojo are gathering…</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol3'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Jujutsu Kaisen, Vol. 3</h3><p class="author">Gege Akutami</p><div class="meta-row"><strong>Genre:</strong> Action</div><p class="summary">Tensions are high as the Kyoto Goodwill Event between the Tokyo and Kyoto campuses of Jujutsu High approaches. But before the competition can even begin, a couple of Kyoto students confront Fushiguro and Kugisaki. Meanwhile, Yuji’s training gets interrupted by a mysterious crime involving grotesque bodily alterations caused by a Cursed Spirit...</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol4'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Jujutsu Kaisen, Vol. 4</h3><p class="author">Gege Akutami</p><div class="meta-row"><strong>Genre:</strong> Action</div><p class="summary">While investigating a strange set of mysterious deaths, Itadori meets Junpei, a troubled kid who is often bullied at school. However, Junpei is also befriended by the culprit behind the bloody incident—Mahito, a mischievous cursed spirit! Mahito sets in motion a devious plan involving Junpei, hoping to ensnare Itadori as well.</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol5'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Jujutsu Kaisen, Vol. 5</h3><p class="author">Gege Akutami</p><div class="meta-row"><strong>Genre:</strong> Action</div><p class="summary">Everyone’s surprised (and not necessarily in a good way) when they find out Itadori is still alive, but there’s no time for a heartwarming reunion when Jujutsu High is in the midst of an intense competition with their rivals from Kyoto! But good sportsmanship doesn’t seem to be in the cards once the authorities decide to eliminate the Sukuna threat once and for all...</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol6'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Jujutsu Kaisen, Vol. 6</h3><p class="author">Gege Akutami</p><div class="meta-row"><strong>Genre:</strong> Action</div><p class="summary">During the Goodwill Event, the Kyoto School's authorities order their students to assassinate Itadori. However, Mahito and a horde of special grade curses and curse users complicate matters by attacking the students. The teachers move quickly to counterattack but find themselves cut off by a barrier. Can the students survive this demonic onslaught?!</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
     </div>
+    <div class="shelf-line"></div>
+  </div>
 
-	<!-- Firebase CDN removed — replaced by server-mock.js -->
+  <div class="shelf-row">
+    <div class="books-container">
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol7'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Jujutsu Kaisen, Vol. 7</h3><p class="author">Gege Akutami</p><p class="summary">Despite the injuries and losses they suffered in an attack on the Goodwill Event, the students of Jujutsu High have little time rest as people start dying under mysterious circumstances. Could these strange deaths have anything to do with Sukuna's lost fingers?</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol8'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 8</h3><p class="author">Gege Akutami</p><p class="summary">Yuji Itadori and his classmates are fighting two of the three reincarnated Cursed Womb: Death Paintings brothers. Meanwhile, Megumi Fushiguro loses consciousness after finally defeating a special grade curse that possessed a Sukuna finger! Whoever wins the fight between Itadori and the brothers will be the one to secure the prized finger!</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol9'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 9</h3><p class="author">Gege Akutami</p><p class="summary">Satoru Gojo and Suguru Geto are assigned a mission to escort the Star Plasma Vessel to Master Tengen. However, they’re ambushed by Toji Fushiguro, a mercenary known as the Sorcerer Killer. Can Gojo and Geto survive this surprise attack? And will this be the turning point where Gojo becomes the strongest exorcist while Geto embraces ruin and rebellion?</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol10'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 10</h3><p class="author">Gege Akutami</p><p class="summary">In order to regain use of his crippled body, Kokichi Muta, otherwise known as Mechamaru, has been acting as an informant for the cursed spirits. He’s prepared for the betrayal when he’s thrust into a battle to the death against Mahito, but is knowing his enemy enough against a cursed spirit whose powers keep growing exponentially?</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol11'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 11</h3><p class="author">Gege Akutami</p><p class="summary">The Shibuya subway station is teeming with civilians and transfigured humans. Despite this dire circumstance, Satoru Gojo defeats the cursed spirits there. However, the cursed spirits possess a special item that can even seal the all-powerful Gojo! Meanwhile, an unlikely ally suddenly contacts Yuji Itadori, who is on his way to the station!</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol12'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 12</h3><p class="author">Gege Akutami</p><p class="summary">The incident in Shibuya becomes dire when Toji Zenin reappears! Meanwhile, Mei Mei confronts the traitorous Geto on a subway platform, and Nanami’s furious over the casualties suffered by the assistant managers. Then more grade 1 sorcerers enter the fray as Itadori fights the eldest Cursed Womb: Death Painting brother, Choso!</p><div class="footer-tags">Shonen Jump</div></div></div></div></div>
+    </div>
+    <div class="shelf-line"></div>
+  </div>
 
-	<script src="./1v1.LOL_files/firebase.js"></script>
-	<script src="./1v1.LOL_files/login.js"></script>
-	<script src="./1v1.LOL_files/firebase-config.js"></script>
+  <div class="shelf-row">
+    <div class="books-container">
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol13'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 13</h3><p class="summary">Dagon has evolved into a terrifying curse, releasing a flood of endless cursed energy attacks at Naobito, Maki and Nanami! At the same time, a group of curse users devoted to Geto attempt to summon the jujutsu world’s most terrifying threat.</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol14'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 14</h3><p class="summary">While Sukuna, who has been temporarily unleashed, is wrecking Shibuya, Fushiguro suffers a serious injury from a curse user who caught him unawares. Fushiguro comes up with a desperate plan to deal with both the rampaging Sukuna and the curse user, but it comes with grave consequences…</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol15'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 15</h3><p class="summary">Sukuna is on a rampage, committing mass murder. Meanwhile, valuable allies are taken down, and even Kugisaki falls into Mahito’s trap! Feeling the burden of his sins, Itadori finds it hard to keep going, but rushes off to help Kugisaki. Can he reach her in time?!</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol16'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 16</h3><p class="summary">After he consumes Mahito’s soul, Geto reveals part of his nefarious plan to Itadori and gang. In that moment, Choso recognizes the evil sorcerer possessing Geto's body and is filled with rage! Who is this evil sorcerer, and what relation do they have to Choso? Meanwhile, now that Gojo is imprisoned and the foundations of the jujutsu society are crumbling, what will happen to the world as it devolves into destruction and chaos?!</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol17'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 17</h3><p class="summary">Hunted down by Okkotsu and on the brink of death, Itadori recalls a troubling family scene from his past. But why is the former form of Noritoshi Kamo there? As the sorcerers begin to take action toward suppressing the lethal culling game, Maki pays the Zenin Clan a visit…</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol18'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 18</h3><p class="summary">In order to thwart the culling game, Itadori needs the help of Kinji Hakari, a third-year who is currently suspended from Jujutsu High. In order to get it, Itadori participates in an underground fight club where Hakari works as a bookie. Meanwhile, Fushiguro infiltrates the fight club and heads for Hakari’s base of operations, but another Jujutsu High third-year is using their cursed technique to block his way!</p></div></div></div></div>
+    </div>
+    <div class="shelf-line"></div>
+  </div>
 
-	<script>
-		initializeFireBase();
-		initRemoteConfig();
+  <div class="shelf-row">
+    <div class="books-container">
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol19'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 19</h3><p class="summary">In order to add a rule that will serve as a loophole in the Culling Game, Itadori and Fushiguro set their sights on a player named Hiromi Higuruma, who has 100 points. But when they enter Tokyo Colony No. 1, the two get separated. They both find others willing to help them, however…</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol20'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 20</h3><p class="summary">Fushiguro and Reggie have nearly crushed each other to death. Reggie makes a move to break the stalemate and bring their battle to its climax! Meanwhile, Okkotsu disrupts the four-way standoff between jujutsu fighters in the Sendai colony, leading to a fierce battle involving reincarnated sorcerers and a special grade cursed spirit!</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol21'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 21</h3><p class="summary">Hakari and Panda head for Tokyo No. 2 Colony in search of Kashimo. When they enter, they get separated, and Hakari faces Charles, a culling game player and wannabe manga creator! Meanwhile, Panda encounters Kashimo and finds himself overwhelmed by their difference in strength!</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol22'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 22</h3><p class="summary">A mysterious cursed spirit suddenly flies into Sakurajima Colony. It’s someone who became a curse after death and bears a grudge against Maki! The cursed spirit evolves with incredible speed from cursed womb to adult form and threatens to overcome Maki and Noritoshi. Just then, two other combatants join the battle…</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol23'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 23</h3><p class="summary">Sukuna reveals that he is the Disgraced One whom the Angel wants to kill. While Itadori grapples with this terrible news, Kenjaku sets in motion plans involving various nations, throwing the culling game into further confusion! To make matters worse, Kenjaku then shows up at the Tombs of the Star Corridor where Master Tengen exists in seclusion!</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol24'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 24</h3><p class="summary">Military forces from foreign countries invade the culling game, seeking to harness the unlimited potential of cursed energy. However, the soldiers soon find themselves facing off against a horde of cursed spirits! While the merger with Tengen forges on, Fushiguro tries to help his sister leave the culling game and its endless cycle of killing…</p></div></div></div></div>
+    </div>
+    <div class="shelf-line"></div>
+  </div>
 
-		window.unityInstance = gameInstance;
-		// Fullscreen: define updateFullscreen globally (Unity WASM calls this)
-		var _isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-		window.updateFullscreen = function() {
-			if (_isIOS) return;
-			try {
-				if (document.fullscreenElement) {
-					document.exitFullscreen().catch(function(){});
-				} else if (document.documentElement.requestFullscreen) {
-					document.documentElement.requestFullscreen().catch(function(){});
-				}
-			} catch(e) {}
-		};
-		function showAds() {
-			console.log("show ads (mocked)");
-        }
+  <div class="shelf-row">
+    <div class="books-container">
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol25'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 25</h3><p class="summary">In order to assume complete control over Fushiguro’s body, Sukuna schemes to kill Tsumiki, whose flesh Yorozu has possessed. Meanwhile, Itadori and the others use the power of Kurusu and the Angel, who have barely escaped death, in an attempt to bring back Satoru Gojo! Sukuna is the strongest sorcerer in history, and Gojo is the strongest sorcerer of the present day... These two heavy hitters will finally clash!</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol26'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 26</h3><p class="summary">The battle between the two strongest sorcerers—Gojo and Sukuna—unfolds on a mind-blowing scale! The combatants repeatedly open their domains and repair burnt-out cursed techniques. Their back-and-forth clash continues, but when Sukuna summons Mahoraga, will the balance of power tip his way?.</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol27'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 27</h3><p class="summary">Gojo has been defeated! Without time to process this loss, Kashimo takes on Sukuna, but will he stand a chance once the King of Curses completes his transformation? Meanwhile, the entertainer Takaba takes on Kenjaku one-on-one!</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol28'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 28</h3><p class="summary">The plan to confiscate Sukuna’s cursed technique fails. Higuruma finds himself separated from Itadori and the others while confronting Sukuna one-on-one! Can Higuruma take down Sukuna while armed with only his sword? Meanwhile, Okkotsu heads over to the most intense fighting in Shinjuku and opens his domain!</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol29'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 29</h3><p class="summary">Itadori closes in on Sukuna thanks to the help from Miguel and Larue, two members of Geto’s faction. Despite getting weaker, Sukuna pulls off a black flash attack and begins to recover! As the ultimate battle unfolds, Itadori uses black flash himself in order to awaken his potential!</p></div></div></div></div>
+      <div class="book-hitbox"><div class="manga-book" style="--spine-art: url('https://raw.githubusercontent.com/the-arcade-edition/spineart/main/vol30'); --accent: #e63946;"><div class="spine"></div><div class="details"><div class="details-inner"><h3>Vol. 30</h3><p class="summary">The final battle between Itadori and Sukuna reaches its climax! Itadori attacks the seam between souls in an attempt to separate Sukuna from Fushiguro. Will his last-ditch effort bring an end to this stunning fight?</p></div></div></div></div>
+    </div>
+    <div class="shelf-line"></div>
+  </div>
 
-		function requestNewAd(){
-		// Instant ad callback — no real ad
-		unityAdFinishedCallback();
-		}
+</div>
 
-		function unityAdFinishedCallback(){
-		try{
-			if(gameInstance)
-				gameInstance.SendMessage('MainMenuManagers', 'OnWebCallback');
-		}
-		catch(error){
-			console.log(error);
-		}
-	}
-		function onUnityReady() {
-					console.log('[1v1.LOL] Unity ready, sending config...');
-					sendConfig();
-				}
-
-		// Fullscreen toggle icon (top-right) — lets players re-enter fullscreen after
-		// ESC kicked them out mid-match without leaving to lobby.
-		(function() {
-			if (_isIOS) return; // Fullscreen API not supported on iOS
-			var btn = document.createElement('button');
-			btn.setAttribute('aria-label', 'Toggle fullscreen');
-			btn.title = 'Toggle fullscreen';
-			btn.style.cssText = 'position:fixed;top:10px;right:10px;width:36px;height:36px;padding:0;z-index:99999;background:rgba(0,0,0,0.55);border:1px solid rgba(255,255,255,0.15);border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0.55;transition:opacity 0.2s,transform 0.2s;';
-			btn.onmouseenter = function() { btn.style.opacity = '1'; btn.style.transform = 'scale(1.05)'; };
-			btn.onmouseleave = function() { btn.style.opacity = '0.55'; btn.style.transform = 'scale(1)'; };
-			var iconEnter = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4M21 9V5a2 2 0 0 0-2-2h-4M3 15v4a2 2 0 0 0 2 2h4M21 15v4a2 2 0 0 1-2 2h-4"/></svg>';
-			var iconExit = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v4a1 1 0 0 1-1 1H3M16 3v4a1 1 0 0 0 1 1h4M8 21v-4a1 1 0 0 0-1-1H3M16 21v-4a1 1 0 0 1 1-1h4"/></svg>';
-			var updateIcon = function() { btn.innerHTML = document.fullscreenElement ? iconExit : iconEnter; };
-			btn.onclick = function(e) {
-				e.preventDefault();
-				try {
-					if (document.fullscreenElement) {
-						document.exitFullscreen().catch(function(){});
-					} else if (document.documentElement.requestFullscreen) {
-						document.documentElement.requestFullscreen().catch(function(){});
-					}
-				} catch(e) {}
-			};
-			document.addEventListener('fullscreenchange', updateIcon);
-			updateIcon();
-			document.body.appendChild(btn);
-		})();
-
-		// "Powered by" banner — only inside iframe on external sites
-		(function() {
-			if (window.parent === window) return; // not in iframe
-			var isExternal = false;
-			try { isExternal = window.parent.location.hostname !== window.location.hostname; } catch(e) { isExternal = true; }
-			if (!isExternal) return;
-
-			var b = document.createElement('a');
-			b.href = 'https://1v1lolreloaded.com';
-			b.target = '_blank';
-			b.rel = 'noopener';
-			b.style.cssText = 'position:fixed;bottom:8px;left:8px;z-index:99999;display:flex;align-items:center;gap:8px;padding:6px 12px;background:rgba(0,0,0,0.75);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.1);border-radius:8px;text-decoration:none;font-family:\'Dimbo\',Impact,Arial,sans-serif;transition:opacity 0.3s,transform 0.3s;opacity:0.7;';
-			b.onmouseenter = function(){ b.style.opacity='1'; b.style.transform='scale(1.03)'; };
-			b.onmouseleave = function(){ b.style.opacity='0.7'; b.style.transform='scale(1)'; };
-
-			// Brand mini-logo: `1` white + `v` red + `1` white, matches landing hero
-			var icon = document.createElement('span');
-			icon.style.cssText = 'width:22px;height:22px;border-radius:4px;background:linear-gradient(135deg,#6366f1,#00d4ff);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:normal;color:#fff;font-family:\'Dimbo\',Impact,Arial,sans-serif;letter-spacing:0.5px;line-height:1;';
-			icon.innerHTML = '1<span style="color:#ef4444;">v</span>1';
-			b.appendChild(icon);
-
-			var txt = document.createElement('span');
-			txt.style.cssText = 'font-size:13px;color:rgba(255,255,255,0.85);letter-spacing:1px;line-height:1;font-family:\'Dimbo\',Impact,Arial,sans-serif;';
-			txt.innerHTML = 'Powered by <span style="color:#fff;">1<span style="color:#ef4444;">v</span>1.LOL</span> <span style="background:linear-gradient(135deg,#818cf8,#00d4ff,#b24dff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">RELOADED</span>';
-			b.appendChild(txt);
-
-			document.body.appendChild(b);
-		})();
-	</script><button aria-label="Toggle fullscreen" title="Toggle fullscreen" style="position: fixed; top: 10px; right: 10px; width: 36px; height: 36px; padding: 0px; z-index: 99999; background: rgba(0, 0, 0, 0.55); border: 1px solid rgba(255, 255, 255, 0.15); border-radius: 6px; cursor: pointer; display: flex; align-items: center; justify-content: center; opacity: 0.55; transition: opacity 0.2s, transform 0.2s;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9V5a2 2 0 0 1 2-2h4M21 9V5a2 2 0 0 0-2-2h-4M3 15v4a2 2 0 0 0 2 2h4M21 15v4a2 2 0 0 1-2 2h-4"></path></svg></button>
-  <script defer="" src="./1v1.LOL_files/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;208631c72d3940b880b4920257a18a1b&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
-
-
-<script src="blob:https://1v1lolreloaded.com/0d889d99-952f-4932-b273-4a0d2c01eae3" id="b895c1699c7406feb0d82c7c1ab99627"></script></body></html>
+<style>
+  :root { --wood-beige: #e3d5ca; --wood-shadow: #d5bdaf; }
+  .manga-shelf-wrapper { display: flex; flex-direction: column; padding: 60px 20px; font-family: 'Outfit', sans-serif; align-items: center; background-color: #fdfdfd; gap: 80px; }
+  .shelf-row { position: relative; width: 100%; max-width: 900px; display: flex; flex-direction: column; align-items: center; }
+  .books-container { display: flex; justify-content: center; align-items: flex-end; gap: 12px; width: 100%; margin-bottom: 12px; z-index: 2; min-height: 344px; }
+  .book-hitbox { width: 30px; height: 344px; position: relative; transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1); }
+  .manga-book { display: flex; width: 30px; height: 344px; transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1), transform 0.6s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.6s ease; will-change: width, transform; overflow: hidden; border-radius: 3px; background: #fff; position: absolute; bottom: 0; left: 0; box-shadow: 2px 5px 12px rgba(0,0,0,0.15); }
+  .spine { width: 30px; min-width: 30px; height: 100%; background-image: var(--spine-art); background-size: cover; background-position: center; background-repeat: no-repeat; background-color: #000; flex-shrink: 0; z-index: 5; }
+  .details { padding: 0; width: 0; opacity: 0; transition: width 0.6s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.4s ease; display: flex; flex-direction: column; background: #fff; justify-content: center; overflow: hidden; }
+  .details-inner { padding: 22px; width: 300px; box-sizing: border-box; }
+  .book-hitbox:hover { width: 330px; z-index: 100; }
+  .book-hitbox:hover .manga-book { width: 330px; transform: translateY(-15px); box-shadow: 15px 15px 40px rgba(0,0,0,0.18); }
+  .book-hitbox:hover .details { width: 300px; opacity: 1; }
+  .details h3 { margin: 0; font-weight: 700; font-size: 1.1rem; color: var(--accent); margin-bottom: 4px; line-height: 1.2; }
+  .details .author { font-weight: 500; font-size: 0.7rem; color: #999; margin-bottom: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .meta-row { font-size: 0.72rem; margin-bottom: 10px; padding-left: 8px; border-left: 2px solid var(--accent); color: #333; }
+  .summary { font-weight: 300; font-size: 0.78rem; line-height: 1.5; color: #555; margin: 0; }
+  .footer-tags { margin-top: 15px; font-weight: 700; font-size: 0.6rem; color: #ccc; text-transform: uppercase; }
+  .shelf-line { width: 100%; height: 12px; background: linear-gradient(to bottom, var(--wood-beige), var(--wood-shadow)); border-radius: 2px; }
+</style>
